@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Miracle Motors — Buy Here Pay Here | Shillington, PA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --red: #d92323;
+        --red-dark: #b01414;
+        --ink: #0c0c0e;
+        --coal: #16161a;
+        --panel: #1e1e24;
+        --paper: #f4f4f5;
+        --card: #ffffff;
+        --line: #e2e2e6;
+        --muted: #5b5b64;
+        --muted-dark: #a7a7b0;
+        --gold: #c9a227;
+        --gold-bright: #e8c34a;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Barlow", system-ui, -apple-system, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .cond { font-family: "Barlow Condensed", "Barlow", sans-serif; }
+      a { color: inherit; }
+      button { font-family: inherit; cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.1rem; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .header-in {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .7rem 0;
+        flex-wrap: wrap;
+      }
+      .brand { line-height: 1; }
+      .brand .name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.9rem;
+        letter-spacing: .01em;
+        text-transform: uppercase;
+      }
+      .brand .name span { color: var(--red); }
+      .brand .tag {
+        font-size: .72rem;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: .15rem;
+      }
+      .header-meta {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        flex-wrap: wrap;
+      }
+      .header-meta .hm { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+      .header-meta .hm strong { color: var(--ink); font-weight: 600; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        text-decoration: none;
+        font-weight: 700;
+        border-radius: 6px;
+        padding: .65rem 1.25rem;
+        min-height: 2.75rem;
+        font-size: 1rem;
+        border: 2px solid transparent;
+        transition: background .15s ease, transform .15s ease;
+      }
+      .btn-red { background: var(--red); color: #fff; }
+      .btn-red:hover { background: var(--red-dark); }
+      .btn-ghost { border-color: rgba(255,255,255,.55); color: #fff; background: transparent; }
+      .btn-ghost:hover { border-color: #fff; }
+      .btn-dark { background: var(--ink); color: #fff; }
+      .btn-dark:hover { background: #000; }
+      @media (max-width: 640px) {
+        .header-meta .hm { display: none; }
+        .header-meta .hm.call-first { display: block; }
+      }
+      .header-sub {
+        display: none;
+        border-top: 1px solid var(--line);
+        font-size: .82rem;
+        color: var(--muted);
+        padding: .5rem 0 .65rem;
+      }
+      .header-sub strong { color: var(--ink); font-weight: 600; }
+      @media (max-width: 640px) { .header-sub { display: block; } }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px),
+          linear-gradient(160deg, #17171c 0%, #0c0c0e 60%);
+        color: #fff;
+        padding: 3rem 0 3.4rem;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr .9fr;
+        gap: 2.2rem;
+        align-items: center;
+      }
+      @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+      .hero h1 {
+        font-size: clamp(2.5rem, 6.5vw, 4.1rem);
+        line-height: .98;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin: 0 0 1rem;
+        letter-spacing: .01em;
+      }
+      .hero h1 em { font-style: normal; color: var(--red); }
+      .hero .sub {
+        font-size: 1.13rem;
+        color: #d8d8de;
+        max-width: 34rem;
+        margin: 0 0 1.7rem;
+      }
+      .hero-ctas { display: flex; gap: .8rem; flex-wrap: wrap; }
+      .hero-ctas .btn { font-size: 1.05rem; padding: .8rem 1.6rem; }
+      .hero-points {
+        display: flex;
+        gap: 1.4rem;
+        flex-wrap: wrap;
+        margin-top: 1.8rem;
+        font-size: .92rem;
+        color: var(--muted-dark);
+      }
+      .hero-points span::before {
+        content: "";
+        display: inline-block;
+        width: .5rem; height: .5rem;
+        background: var(--red);
+        margin-right: .5rem;
+        transform: rotate(45deg);
+        vertical-align: middle;
+      }
+
+      /* Luna Live card */
+      .luna-card {
+        background: linear-gradient(165deg, #232329, #131316);
+        border: 1px solid rgba(201,162,39,.55);
+        border-radius: 10px;
+        padding: 1.6rem 1.5rem 1.5rem;
+        box-shadow: 0 18px 44px rgba(0,0,0,.5);
+      }
+      .luna-live-row {
+        display: flex; align-items: center; gap: .55rem;
+        font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+        color: var(--gold-bright); font-weight: 700;
+      }
+      .live-dot {
+        width: .55rem; height: .55rem; border-radius: 50%;
+        background: #3ddc68;
+        box-shadow: 0 0 0 0 rgba(61,220,104,.6);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(61,220,104,.55); }
+        70% { box-shadow: 0 0 0 9px rgba(61,220,104,0); }
+        100% { box-shadow: 0 0 0 0 rgba(61,220,104,0); }
+      }
+      @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+      .luna-card h2 {
+        font-size: 2rem; margin: .55rem 0 .4rem; font-weight: 700;
+        text-transform: uppercase; line-height: 1.02;
+      }
+      .luna-card h2 span { color: var(--gold-bright); }
+      .luna-card p { color: #cfcfd6; margin: 0 0 1.3rem; font-size: 1rem; }
+      .btn-gold {
+        background: var(--gold);
+        color: #141005;
+        width: 100%;
+        font-size: 1.08rem;
+        padding: .85rem 1.4rem;
+      }
+      .btn-gold:hover { background: var(--gold-bright); }
+      .luna-note { font-size: .8rem; color: var(--muted-dark); text-align: center; margin-top: .7rem; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 3.2rem 0; }
+      .sec-head { max-width: 44rem; margin-bottom: 1.8rem; }
+      .sec-head h2 {
+        font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+        text-transform: uppercase;
+        font-weight: 700;
+        line-height: 1.02;
+        margin: 0 0 .5rem;
+      }
+      .sec-head h2 em { font-style: normal; color: var(--red); }
+      .sec-head p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+
+      /* ---------- Payment Finder ---------- */
+      .finder-controls {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-top: 5px solid var(--red);
+        border-radius: 8px;
+        padding: 1.4rem 1.4rem 1.2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.4rem 2rem;
+      }
+      @media (max-width: 700px) { .finder-controls { grid-template-columns: 1fr; } }
+      .ctl-label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.05rem; font-weight: 600;
+        text-transform: uppercase; letter-spacing: .06em;
+        margin-bottom: .6rem;
+      }
+      .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+      .chip {
+        border: 2px solid var(--line);
+        background: #fff;
+        border-radius: 999px;
+        padding: .5rem 1.05rem;
+        font-size: .98rem;
+        font-weight: 600;
+        min-height: 2.75rem;
+        color: var(--ink);
+      }
+      .chip:hover { border-color: var(--ink); }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .chip.down-chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+      .finder-count {
+        margin: 1.5rem 0 .2rem;
+        font-size: 1.05rem;
+      }
+      .finder-count strong {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.5rem; color: var(--red); vertical-align: -2px;
+      }
+      .car-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .car-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1.05rem 1.1rem 1.15rem;
+        display: flex; flex-direction: column;
+      }
+      .car-card .stock {
+        font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--muted); font-weight: 600;
+      }
+      .car-card h3 {
+        font-size: 1.28rem; line-height: 1.12; margin: .3rem 0 .15rem; font-weight: 600;
+      }
+      .car-card .trim { color: var(--muted); font-size: .92rem; }
+      .car-card .miles { margin-top: .55rem; font-size: .95rem; }
+      .car-card .down-row {
+        margin-top: auto; padding-top: .85rem;
+        display: flex; align-items: baseline; justify-content: space-between; gap: .6rem;
+      }
+      .car-card .down-amt {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.45rem; font-weight: 700; color: var(--red); line-height: 1;
+      }
+      .car-card .down-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: block; }
+      .car-card a.see {
+        font-weight: 700; color: var(--ink); text-decoration: none;
+        border-bottom: 2px solid var(--red); padding-bottom: 1px; white-space: nowrap;
+      }
+      .car-card a.see:hover { color: var(--red); }
+      .close-head {
+        margin: 2.2rem 0 .2rem;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.45rem; font-weight: 600; text-transform: uppercase;
+      }
+      .close-head span { color: var(--muted); font-size: 1rem; text-transform: none; font-family: "Barlow", sans-serif; letter-spacing: 0; }
+      .car-card.close { background: #fbfbfc; border-style: dashed; }
+      .car-card.close .down-amt { color: var(--ink); }
+      .finder-note {
+        margin-top: 2rem;
+        background: #ececf0;
+        border-radius: 8px;
+        padding: 1rem 1.2rem;
+        font-size: .95rem;
+        color: #33333a;
+      }
+      .empty-msg { color: var(--muted); margin-top: 1rem; font-size: 1rem; }
+
+      /* ---------- Speed to Lead strip ---------- */
+      .stl {
+        background: var(--red);
+        color: #fff;
+        padding: 2.4rem 0;
+      }
+      .stl-in {
+        display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap;
+      }
+      .stl h2 {
+        font-size: clamp(1.7rem, 4vw, 2.3rem);
+        text-transform: uppercase; margin: 0; line-height: 1.05; font-weight: 700;
+      }
+      .stl p { margin: .3rem 0 0; color: #ffd9d9; max-width: 36rem; }
+      .stl .stl-num {
+        margin-left: auto;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        font-weight: 700;
+        color: #fff;
+        text-decoration: none;
+        border: 2px solid rgba(255,255,255,.7);
+        border-radius: 8px;
+        padding: .5rem 1.2rem;
+        white-space: nowrap;
+      }
+      .stl .stl-num:hover { background: rgba(0,0,0,.15); }
+      @media (max-width: 700px) { .stl .stl-num { margin-left: 0; } }
+
+      /* ---------- Down payment table ---------- */
+      .table-scroll { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      table.downs { width: 100%; border-collapse: collapse; font-size: .98rem; table-layout: fixed; }
+      table.downs th:first-child { width: 20%; }
+      table.downs th, table.downs td { padding: .8rem .9rem; text-align: left; }
+      table.downs thead th {
+        background: var(--ink); color: #fff;
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; font-weight: 600;
+      }
+      table.downs tbody th {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.15rem; font-weight: 700; text-transform: uppercase;
+        color: var(--red);
+      }
+      table.downs tbody tr + tr { border-top: 1px solid var(--line); }
+      table.downs td .amt { font-weight: 700; font-size: 1.05rem; }
+      table.downs td .cls { display: block; font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+      table.downs td.dash { color: #b9b9c0; }
+      .table-foot { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
+      @media (max-width: 560px) {
+        table.downs th, table.downs td { padding: .6rem .35rem; }
+        table.downs { font-size: .86rem; }
+        table.downs thead th { font-size: .88rem; letter-spacing: .02em; }
+        table.downs tbody th { font-size: 1rem; }
+        table.downs td .amt { font-size: .95rem; }
+        table.downs td .cls { letter-spacing: .03em; font-size: .68rem; }
+      }
+
+      /* ---------- What to bring ---------- */
+      .bring-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: start; }
+      @media (max-width: 760px) { .bring-grid { grid-template-columns: 1fr; } }
+      ul.bring { list-style: none; margin: 0; padding: 0; }
+      ul.bring li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1rem 1.15rem 1rem 3.1rem;
+        position: relative;
+        margin-bottom: .7rem;
+        font-size: 1.03rem;
+      }
+      ul.bring li strong { display: block; font-size: 1.05rem; }
+      ul.bring li span { color: var(--muted); font-size: .93rem; }
+      ul.bring li::before {
+        content: "";
+        position: absolute; left: 1.1rem; top: 1.15rem;
+        width: .95rem; height: .55rem;
+        border-left: 3px solid var(--red);
+        border-bottom: 3px solid var(--red);
+        transform: rotate(-45deg);
+      }
+      .warranty-card {
+        background: var(--ink); color: #fff;
+        border-radius: 8px; padding: 1.6rem 1.5rem;
+        border-top: 5px solid var(--red);
+      }
+      .warranty-card h3 { font-size: 1.6rem; text-transform: uppercase; margin: 0 0 .5rem; font-weight: 700; line-height: 1.05; }
+      .warranty-card h3 span { color: var(--red); }
+      .warranty-card p { color: #cfcfd6; margin: 0; }
+
+      /* ---------- Visit ---------- */
+      .visit { background: var(--coal); color: #fff; }
+      .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; }
+      @media (max-width: 760px) { .visit-grid { grid-template-columns: 1fr; } }
+      .visit h2 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); text-transform: uppercase; margin: 0 0 .8rem; font-weight: 700; }
+      .visit h2 em { font-style: normal; color: var(--red); }
+      .visit .addr { font-size: 1.15rem; margin: 0 0 1.2rem; }
+      .hours-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+      .hours-table td { padding: .45rem 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+      .hours-table td:last-child { text-align: right; font-weight: 600; }
+      .hours-table tr:last-child td { border-bottom: none; }
+      .clay-card {
+        background: var(--panel);
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+      .clay-card .ask { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-dark); font-weight: 700; }
+      .clay-card h3 { font-size: 2rem; margin: .3rem 0 .2rem; text-transform: uppercase; font-weight: 700; }
+      .clay-card p { color: #cfcfd6; margin: 0 0 1.2rem; }
+      .clay-card .btn { margin-right: .6rem; margin-bottom: .5rem; }
+
+      /* ---------- Footer ---------- */
+      footer.site {
+        background: var(--ink); color: var(--muted-dark);
+        padding: 2.2rem 0 2.6rem;
+        font-size: .88rem;
+      }
+      footer.site .fine { max-width: 52rem; }
+      footer.site .foot-brand {
+        font-family: "Barlow Condensed", sans-serif;
+        color: #fff; font-size: 1.3rem; font-weight: 700; text-transform: uppercase;
+        margin-bottom: .6rem;
+      }
+      footer.site .foot-brand span { color: var(--red); }
+      footer.site .proto-tag { margin-top: 1.1rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #77777f; }
+    </style>
+  </head>
+  <body>
+
+    <!-- 1. Header -->
+    <header class="site">
+      <div class="wrap header-in">
+        <div class="brand">
+          <div class="name">Miracle <span>Motors</span></div>
+          <div class="tag">Buy Here Pay Here · Shillington, PA</div>
+        </div>
+        <div class="header-meta">
+          <div class="hm">
+            <strong>2261 Lancaster Pike, Shillington, PA 19607</strong><br />
+            Mon–Fri 9 AM–7 PM · Sat 9 AM–6 PM · Sun Closed
+          </div>
+          <div class="hm call-first">
+            <a class="btn btn-red" href="tel:+16107773500">Call (610) 777-3500</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-sub"><strong>2261 Lancaster Pike, Shillington, PA 19607</strong> · Mon–Fri 9 AM–7 PM · Sat 9 AM–6 PM · Sun Closed</div>
+    </header>
+
+    <!-- 2. Hero + 3. Luna Live card -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Rebuilding your credit? <em>Start with a car</em> you can count on.</h1>
+          <p class="sub">At Miracle Motors, we finance our own cars right here in Shillington — so your job and your payday matter more than your credit score. Payments run biweekly, lined up with the rhythm of your paycheck, and every deal is structured around what you can actually carry.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-red" href="https://miraclemotors.com/get-approved" target="_blank" rel="noopener">Get Approved</a>
+            <a class="btn btn-ghost" href="#finder">Find cars in your down payment ↓</a>
+          </div>
+          <div class="hero-points">
+            <span>In-house Buy Here Pay Here financing</span>
+            <span>12-month engine &amp; drivetrain service contract included</span>
+            <span>Serving drivers within about 60 miles of Shillington</span>
+          </div>
+        </div>
+
+        <div class="luna-card">
+          <div class="luna-live-row"><span class="live-dot" aria-hidden="true"></span> Luna Live™ · On now</div>
+          <h2>Meet <span>Luna</span> — she is live right now.</h2>
+          <p>Tap to talk, in English or Spanish. Ask her about a car, your down payment, or booking a visit — she answers on the spot, day or night.</p>
+          <a class="btn btn-gold" href="https://getluminaai.com" target="_blank" rel="noopener">Start talking to Luna</a>
+          <div class="luna-note">Opens getluminaai.com, where Luna Live™ runs today.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Payment Finder -->
+    <section class="block" id="finder">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>The Payment <em>Finder</em></h2>
+          <p>Tell us what you drive and what you have for cash down. We'll show you the Buy Here Pay Here cars on the Reading lot that fit — 2019 and older, the way our in-house deals are actually built. No price games, just the cars that match your money.</p>
+        </div>
+
+        <div class="finder-controls">
+          <div>
+            <div class="ctl-label" id="lbl-type">What do you need?</div>
+            <div class="chip-row" role="group" aria-labelledby="lbl-type" id="type-chips">
+              <button type="button" class="chip" data-type="Any" aria-pressed="true">Any vehicle</button>
+              <button type="button" class="chip" data-type="Car" aria-pressed="false">Car</button>
+              <button type="button" class="chip" data-type="SUV" aria-pressed="false">SUV</button>
+              <button type="button" class="chip" data-type="Truck" aria-pressed="false">Truck</button>
+            </div>
+          </div>
+          <div>
+            <div class="ctl-label" id="lbl-down">Cash down you have</div>
+            <div class="chip-row" role="group" aria-labelledby="lbl-down" id="down-chips">
+              <button type="button" class="chip down-chip" data-down="500" aria-pressed="false">$500</button>
+              <button type="button" class="chip down-chip" data-down="1000" aria-pressed="true">$1,000</button>
+              <button type="button" class="chip down-chip" data-down="1500" aria-pressed="false">$1,500</button>
+              <button type="button" class="chip down-chip" data-down="2000" aria-pressed="false">$2,000</button>
+              <button type="button" class="chip down-chip" data-down="3000" aria-pressed="false">$3,000+</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="finder-count" id="finder-count" aria-live="polite"></p>
+        <div class="car-grid" id="match-grid"></div>
+        <div id="close-wrap"></div>
+
+        <div class="finder-note">Down payments shown are typical for each vehicle class, plus tax and tags. Most of our buyers land around $250 biweekly. Every deal is structured individually — your exact deal is set in the store.</div>
+      </div>
+    </section>
+
+    <!-- 5. Speed to Lead demo strip -->
+    <div class="stl">
+      <div class="wrap stl-in">
+        <div>
+          <h2>Don't take our word for it — time us.</h2>
+          <p>Text us right now and time it: a real answer in under 30 seconds, day or night. That's Speed to Lead™ by Lumina AI, working this lot around the clock.</p>
+        </div>
+        <a class="stl-num" href="sms:+16104240101">Text (610) 424-0101</a>
+      </div>
+    </div>
+
+    <!-- 6. Typical Down Payments -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Typical <em>Down Payments</em></h2>
+          <p>What buyers usually put down, by vehicle class. It's a starting point, not a wall — finance can often flex, and your exact deal is structured in the store.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="downs">
+            <thead>
+              <tr><th scope="col">Vehicle</th><th scope="col">Small</th><th scope="col">Mid</th><th scope="col">Large</th><th scope="col">Top</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cars</th>
+                <td><span class="amt">$500</span><span class="cls">Small</span></td>
+                <td><span class="amt">$750</span><span class="cls">Midsize</span></td>
+                <td><span class="amt">$1,000</span><span class="cls">Large</span></td>
+                <td><span class="amt">$1,500</span><span class="cls">Luxury</span></td>
+              </tr>
+              <tr>
+                <th scope="row">SUVs</th>
+                <td><span class="amt">$1,000</span><span class="cls">Small</span></td>
+                <td><span class="amt">$1,500</span><span class="cls">Midsize</span></td>
+                <td><span class="amt">$2,000</span><span class="cls">Large</span></td>
+                <td><span class="amt">$3,000</span><span class="cls">3rd Row</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Vans</th>
+                <td class="dash">—</td>
+                <td><span class="amt">$1,000</span><span class="cls">Midsize</span></td>
+                <td class="dash">—</td>
+                <td><span class="amt">$1,500</span><span class="cls">Luxury</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Trucks</th>
+                <td><span class="amt">$2,000</span><span class="cls">Small</span></td>
+                <td><span class="amt">$2,500</span><span class="cls">2WD</span></td>
+                <td><span class="amt">$3,500</span><span class="cls">4WD</span></td>
+                <td><span class="amt">$5,500</span><span class="cls">Xtra Cab</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-foot">All figures plus tax and tags.</p>
+      </div>
+    </section>
+
+    <!-- 7. What to bring -->
+    <section class="block" style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What to <em>Bring</em></h2>
+          <p>Come in with these three things and we can usually get you rolling the same visit.</p>
+        </div>
+        <div class="bring-grid">
+          <ul class="bring">
+            <li><strong>Valid Pennsylvania driver's license</strong><span>Current and in your name.</span></li>
+            <li><strong>Pay stubs</strong><span>Your most recent stubs showing your income and payday schedule.</span></li>
+            <li><strong>Proof of residence</strong><span>A utility bill or lease with your name and current address.</span></li>
+          </ul>
+          <div class="warranty-card">
+            <h3>Every vehicle includes a <span>12-month</span> extended service contract</h3>
+            <p>Engine and drivetrain coverage comes with the car — because a car that gets you to work has to keep getting you to work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Visit block -->
+    <section class="block visit">
+      <div class="wrap visit-grid">
+        <div>
+          <h2>Come see the lot <em>in person</em></h2>
+          <p class="addr">Miracle Motors<br />2261 Lancaster Pike<br />Shillington, PA 19607</p>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>9:00 AM – 7:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 6:00 PM</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div class="clay-card">
+          <div class="ask">When you come in</div>
+          <h3>Ask for Clay Mitchell</h3>
+          <p>Clay works the floor Mon, Tue, Thu, Fri and Sat — call his direct line ahead and he'll have the cars you found here pulled up and ready.</p>
+          <a class="btn btn-red" href="tel:+16107773500,2053">Call (610) 777-3500 ext. 2053</a>
+          <a class="btn btn-ghost" href="https://miraclemotors.com/get-approved" target="_blank" rel="noopener">Apply online first</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-brand">Miracle <span>Motors</span></div>
+        <p class="fine">Prices exclude tax, tag, title and the $490 dealer processing fee. Buy Here Pay Here financing available in-house. No two deals are the same — down payment, term and biweekly payment are structured individually per buyer and vehicle.</p>
+        <p class="fine">Inventory shown is the Buy Here Pay Here selection (2019 and older) from the Reading (Shillington) lot, pulled from miraclemotors.com on November 27, 2026. Cars sell daily — call ahead to confirm the one you want is still on the ground.</p>
+        <p class="proto-tag">Powered by Speed to Lead™ and Luna Live™ by Lumina AI</p>
+      </div>
+    </footer>
+
+    <script>
+      // Reading (Shillington) lot BHPH inventory — 2019 and older only,
+      // miraclemotors.com proof pull, Nov 27, 2026.
+      // mileage: null = "not shown on site"
+      var INVENTORY = [
+        {stock:"1079J-V", year:2017, make:"Ford", model:"Super Duty F-250 SRW", trim:"Lariat", mileage:99653, type:"Truck", size:"4WD", down:3500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/super-duty-f-250-srw/2017/reading/1079J-V/"},
+        {stock:"1176K-V", year:2018, make:"Ford", model:"F-150", trim:"XLT", mileage:62418, type:"Truck", size:"4WD", down:3500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/f-150/2018/reading/1176K-V/"},
+        {stock:"1188KA-V", year:2014, make:"Ford", model:"Escape", trim:"SE", mileage:109004, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/escape/2014/reading/1188KA-V/"},
+        {stock:"269183A-V", year:2017, make:"Ford", model:"Explorer", trim:"XLT", mileage:77306, type:"SUV", size:"3rd Row", down:3000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/explorer/2017/reading/269183A-V/"},
+        {stock:"A2829R", year:2014, make:"Chevrolet", model:"Impala Limited", trim:"Limited LT", mileage:136839, type:"Car", size:"Large", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/impala-limited/2014/reading/A2829R/"},
+        {stock:"M2098R", year:2011, make:"Buick", model:"LaCrosse", trim:"CX", mileage:142101, type:"Car", size:"Large", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/buick/lacrosse/2011/reading/M2098R/"},
+        {stock:"M2299R", year:2014, make:"Chevrolet", model:"Sonic", trim:"LT", mileage:138367, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/sonic/2014/reading/M2299R/"},
+        {stock:"M2373", year:2013, make:"Dodge", model:"Dart", trim:"SXT", mileage:116116, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/dodge/dart/2013/reading/M2373/"},
+        {stock:"M2376AR", year:2013, make:"Kia", model:"Optima", trim:"LX", mileage:146441, type:"Car", size:"Midsize", down:750, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/kia/optima/2013/reading/M2376AR/"},
+        {stock:"M2741R", year:2012, make:"Chevrolet", model:"Cruze", trim:"ECO", mileage:125997, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/cruze/2012/reading/M2741R/"},
+        {stock:"M2788R", year:2013, make:"Ford", model:"Escape", trim:"SE", mileage:118465, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/escape/2013/reading/M2788R/"},
+        {stock:"M3091", year:2019, make:"Dodge", model:"Journey", trim:"SE Value Pkg", mileage:123555, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/dodge/journey/2019/reading/M3091/"},
+        {stock:"M3235", year:2015, make:"Subaru", model:"Impreza Wagon", trim:"Wagon 2.0i", mileage:140555, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/subaru/impreza-wagon/2015/reading/M3235/"},
+        {stock:"M3354", year:2014, make:"Jeep", model:"Compass", trim:"Sport", mileage:98310, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/jeep/compass/2014/reading/M3354/"},
+        {stock:"M3412", year:2019, make:"Hyundai", model:"Sonata", trim:"SE", mileage:116255, type:"Car", size:"Midsize", down:750, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/hyundai/sonata/2019/reading/M3412/"},
+        {stock:"M3465", year:2015, make:"Chevrolet", model:"Sonic", trim:"LTZ", mileage:152779, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/sonic/2015/reading/M3465/"},
+        {stock:"M3472", year:2014, make:"Chevrolet", model:"Cruze", trim:"1LT", mileage:113553, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/cruze/2014/reading/M3472/"},
+        {stock:"M3476", year:2015, make:"Chevrolet", model:"Equinox", trim:"LT", mileage:109276, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/equinox/2015/reading/M3476/"},
+        {stock:"M3486", year:2010, make:"Chevrolet", model:"Equinox", trim:"LT w/1LT", mileage:111043, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/equinox/2010/reading/M3486/"},
+        {stock:"M3487", year:2018, make:"Subaru", model:"Outback", trim:"Premium", mileage:130484, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/subaru/outback/2018/reading/M3487/"},
+        {stock:"M3488", year:2012, make:"Dodge", model:"Durango", trim:"Citadel", mileage:127512, type:"SUV", size:"3rd Row", down:3000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/dodge/durango/2012/reading/M3488/"},
+        {stock:"M3490", year:2014, make:"Jeep", model:"Cherokee", trim:"Latitude", mileage:86530, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/jeep/cherokee/2014/reading/M3490/"},
+        {stock:"M3494", year:2014, make:"Ford", model:"Edge", trim:"SEL", mileage:143341, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/edge/2014/reading/M3494/"},
+        {stock:"M3495", year:2011, make:"Cadillac", model:"CTS Sedan", trim:"Sedan Premium", mileage:105638, type:"Car", size:"Luxury", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/cadillac/cts-sedan/2011/reading/M3495/"},
+        {stock:"SP1195-V", year:2019, make:"Ford", model:"Escape", trim:"SE", mileage:null, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/escape/2019/reading/SP1195-V/"},
+        {stock:"W2130R", year:2013, make:"Chevrolet", model:"Equinox", trim:"LS", mileage:127254, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/equinox/2013/reading/W2130R/"}
+      ];
+
+      var state = { type: "Any", down: 1000 };
+
+      // Distinct down-payment steps actually present on this lot, ascending.
+      var STEPS = [];
+      INVENTORY.forEach(function (c) { if (STEPS.indexOf(c.down) === -1) STEPS.push(c.down); });
+      STEPS.sort(function (a, b) { return a - b; });
+
+      function money(n) { return "$" + n.toLocaleString("en-US"); }
+
+      function nextStepAbove(down) {
+        for (var i = 0; i < STEPS.length; i++) { if (STEPS[i] > down) return STEPS[i]; }
+        return null;
+      }
+
+      function carCard(car, isClose) {
+        var miles = (car.mileage === null) ? "Call for mileage" : car.mileage.toLocaleString("en-US") + " miles";
+        return '<article class="car-card' + (isClose ? " close" : "") + '">' +
+          '<div class="stock">Stock #' + car.stock + ' · ' + car.type + ' · ' + car.size + '</div>' +
+          '<h3>' + car.year + ' ' + car.make + ' ' + car.model + '</h3>' +
+          '<div class="trim">' + car.trim + '</div>' +
+          '<div class="miles">' + miles + '</div>' +
+          '<div class="down-row"><div><span class="down-lbl">Typical down</span><span class="down-amt">' + money(car.down) + '</span></div>' +
+          '<a class="see" href="' + car.url + '" target="_blank" rel="noopener">See this car</a></div>' +
+          '</article>';
+      }
+
+      function byDownThenYear(a, b) {
+        if (a.down !== b.down) return a.down - b.down;
+        return b.year - a.year;
+      }
+
+      function render() {
+        var pool = INVENTORY.filter(function (c) { return state.type === "Any" || c.type === state.type; });
+        var matches = pool.filter(function (c) { return c.down <= state.down; }).sort(byDownThenYear);
+        var step = nextStepAbove(state.down);
+        var close = step === null ? [] : pool.filter(function (c) { return c.down === step; }).sort(byDownThenYear);
+
+        var countEl = document.getElementById("finder-count");
+        var typeLbl = state.type === "Any" ? "vehicles" : (state.type === "SUV" ? "SUVs" : state.type.toLowerCase() + "s");
+        var downLbl = state.down >= 3000 ? "$3,000+" : money(state.down);
+        if (matches.length === 0) {
+          countEl.innerHTML = "<strong>0</strong> " + typeLbl + " at " + downLbl + " down on the lot right now" +
+            (close.length ? " — but <strong>" + close.length + "</strong> close below, one step up, where finance can often flex." : " — try a higher down payment above, or call us and finance can look at your deal.");
+        } else {
+          countEl.innerHTML = "<strong>" + matches.length + "</strong> " + typeLbl + " on the lot fit " + downLbl + " down" +
+            (close.length ? ", plus <strong>" + close.length + "</strong> close — one step up, where finance can often flex." : ".");
+        }
+
+        var grid = document.getElementById("match-grid");
+        grid.innerHTML = matches.map(function (c) { return carCard(c, false); }).join("");
+
+        var wrap = document.getElementById("close-wrap");
+        if (close.length) {
+          wrap.innerHTML = '<h3 class="close-head">Close — finance can often flex <span>· typical down ' + money(step) + ', one step above yours</span></h3>' +
+            '<div class="car-grid">' + close.map(function (c) { return carCard(c, true); }).join("") + '</div>';
+        } else {
+          wrap.innerHTML = "";
+        }
+      }
+
+      function wireChips(rowId, attr, apply) {
+        var row = document.getElementById(rowId);
+        row.addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          if (!btn) return;
+          var chips = row.querySelectorAll("button");
+          for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-pressed", "true");
+          apply(btn.getAttribute(attr));
+          render();
+        });
+      }
+
+      wireChips("type-chips", "data-type", function (v) { state.type = v; });
+      wireChips("down-chips", "data-down", function (v) { state.down = parseInt(v, 10); });
+
+      render();
+    </script>
+  </body>
+</html>
