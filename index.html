@@ -653,8 +653,10 @@
     </footer>
 
     <script>
-      // Allentown (Emmaus) lot BHPH inventory — 2019 and older only,
-      // MagiLoop API pull, Dec 3, 2026.
+      // BHPH inventory — 2019 and older only.
+      // Allentown (Emmaus) lot first: MagiLoop API pull, Dec 3, 2026 — kept current by the Mon/Wed/Fri sync.
+      // Reading lot entries after the divider are a FROZEN snapshot (Nov 27, 2026 proof pull),
+      // kept on the page at Clay's direction Dec 3, 2026 — the sync must never add, remove, or re-flag them.
       // mileage: null = "not shown on site"
       var INVENTORY = [
         {stock:"M2058R", year:2016, make:"Hyundai", model:"Elantra", trim:"SE", mileage:143124, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/hyundai/elantra/2016/allentown/M2058R/"},
@@ -664,7 +666,33 @@
         {stock:"M2614R", year:2017, make:"Jeep", model:"Patriot", trim:"Latitude", mileage:130819, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/jeep/patriot/2017/allentown/M2614R/"},
         {stock:"M2391", year:2015, make:"Kia", model:"Soul", trim:"+", mileage:103666, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/kia/soul/2015/allentown/M2391/"},
         {stock:"M2155R", year:2015, make:"Kia", model:"Soul", trim:"+", mileage:136884, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/kia/soul/2015/allentown/M2155R/"},
-        {stock:"R2246R", year:2013, make:"Nissan", model:"Armada", trim:"SL", mileage:141866, type:"SUV", size:"3rd Row", down:3000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/nissan/armada/2013/allentown/R2246R/"}
+        {stock:"R2246R", year:2013, make:"Nissan", model:"Armada", trim:"SL", mileage:141866, type:"SUV", size:"3rd Row", down:3000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/nissan/armada/2013/allentown/R2246R/"},
+        // --- Reading lot — frozen snapshot, do not sync ---
+        {stock:"1079J-V", sold:true, year:2017, make:"Ford", model:"Super Duty F-250 SRW", trim:"Lariat", mileage:99653, type:"Truck", size:"4WD", down:3500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/super-duty-f-250-srw/2017/reading/1079J-V/"},
+        {stock:"1176K-V", sold:true, year:2018, make:"Ford", model:"F-150", trim:"XLT", mileage:62418, type:"Truck", size:"4WD", down:3500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/f-150/2018/reading/1176K-V/"},
+        {stock:"1188KA-V", sold:true, year:2014, make:"Ford", model:"Escape", trim:"SE", mileage:109004, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/escape/2014/reading/1188KA-V/"},
+        {stock:"263325A-V", sold:true, year:2019, make:"Ford", model:"F-150", trim:"XLT", mileage:94772, type:"Truck", size:"4WD", down:3500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/f-150/2019/reading/263325A-V/"},
+        {stock:"269183A-V", sold:true, year:2017, make:"Ford", model:"Explorer", trim:"XLT", mileage:77306, type:"SUV", size:"3rd Row", down:3000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/explorer/2017/reading/269183A-V/"},
+        {stock:"A2829R", year:2014, make:"Chevrolet", model:"Impala Limited", trim:"Limited LT", mileage:136839, type:"Car", size:"Large", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/impala-limited/2014/reading/A2829R/"},
+        {stock:"M2098R", year:2011, make:"Buick", model:"LaCrosse", trim:"CX", mileage:142101, type:"Car", size:"Large", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/buick/lacrosse/2011/reading/M2098R/"},
+        {stock:"M2299R", year:2014, make:"Chevrolet", model:"Sonic", trim:"LT", mileage:138367, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/sonic/2014/reading/M2299R/"},
+        {stock:"M2373", year:2013, make:"Dodge", model:"Dart", trim:"SXT", mileage:116116, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/dodge/dart/2013/reading/M2373/"},
+        {stock:"M2376AR", year:2013, make:"Kia", model:"Optima", trim:"LX", mileage:146441, type:"Car", size:"Midsize", down:750, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/kia/optima/2013/reading/M2376AR/"},
+        {stock:"M2741R", year:2012, make:"Chevrolet", model:"Cruze", trim:"ECO", mileage:125997, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/cruze/2012/reading/M2741R/"},
+        {stock:"M2788R", year:2013, make:"Ford", model:"Escape", trim:"SE", mileage:118465, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/escape/2013/reading/M2788R/"},
+        {stock:"M3091", year:2019, make:"Dodge", model:"Journey", trim:"SE Value Pkg", mileage:123555, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/dodge/journey/2019/reading/M3091/"},
+        {stock:"M3354", sold:true, year:2014, make:"Jeep", model:"Compass", trim:"Sport", mileage:98310, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/jeep/compass/2014/reading/M3354/"},
+        {stock:"M3476", sold:true, year:2015, make:"Chevrolet", model:"Equinox", trim:"LT", mileage:109276, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/equinox/2015/reading/M3476/"},
+        {stock:"M3488", sold:true, year:2012, make:"Dodge", model:"Durango", trim:"Citadel", mileage:127512, type:"SUV", size:"3rd Row", down:3000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/dodge/durango/2012/reading/M3488/"},
+        {stock:"M3490", sold:true, year:2014, make:"Jeep", model:"Cherokee", trim:"Latitude", mileage:86530, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/jeep/cherokee/2014/reading/M3490/"},
+        {stock:"M3494", sold:true, year:2014, make:"Ford", model:"Edge", trim:"SEL", mileage:143341, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/edge/2014/reading/M3494/"},
+        {stock:"M3495", sold:true, year:2011, make:"Cadillac", model:"CTS Sedan", trim:"Sedan Premium", mileage:105638, type:"Car", size:"Luxury", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/cadillac/cts-sedan/2011/reading/M3495/"},
+        {stock:"SP1195-V", sold:true, year:2019, make:"Ford", model:"Escape", trim:"SE", mileage:null, type:"SUV", size:"Small", down:1000, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/escape/2019/reading/SP1195-V/"},
+        {stock:"W2130R", sold:true, year:2013, make:"Chevrolet", model:"Equinox", trim:"LS", mileage:127254, type:"SUV", size:"Midsize", down:1500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/equinox/2013/reading/W2130R/"},
+        {stock:"M3235", sold:true, year:2015, make:"Subaru", model:"Impreza Wagon", trim:"Wagon 2.0i", mileage:140555, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/subaru/impreza-wagon/2015/reading/M3235/"},
+        {stock:"M3465", sold:true, year:2015, make:"Chevrolet", model:"Sonic", trim:"LTZ", mileage:152779, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/sonic/2015/reading/M3465/"},
+        {stock:"M3491", sold:true, year:2016, make:"Ford", model:"Focus", trim:"SE", mileage:90249, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/ford/focus/2016/reading/M3491/"},
+        {stock:"M3492", sold:true, year:2015, make:"Chevrolet", model:"Spark", trim:"LT", mileage:81565, type:"Car", size:"Small", down:500, url:"https://www.miraclemotors.com/find-a-car/inventory-pa/chevrolet/spark/2015/reading/M3492/"}
       ];
 
       var state = { type: "Any", down: 1000 };
