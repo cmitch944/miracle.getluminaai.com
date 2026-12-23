@@ -454,6 +454,17 @@
       }
       footer.site .foot-brand span { color: var(--red); }
       footer.site .proto-tag { margin-top: 1.1rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #77777f; }
+
+      /* ---------- Commercial banner ---------- */
+      .commercial { background: var(--ink); color:#fff; padding: 1.6rem 0 1.8rem; }
+      .commercial h2 { font-size: clamp(1.9rem,4.5vw,2.8rem); line-height:1.05; margin:.2rem 0 .4rem; text-transform:uppercase; }
+      .commercial h2 em { color: var(--gold-bright); font-style:normal; }
+      .commercial .kicker { color:var(--gold-bright); letter-spacing:.18em; text-transform:uppercase; font-size:.78rem; font-weight:700; }
+      .commercial p { color:#cfcfd6; margin:.3rem 0 1rem; max-width:46rem; }
+      .commercial-frame { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; }
+      .commercial-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+      .commercial-ctas { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1rem; align-items:center; }
+      .commercial-addr { color:#cfcfd6; font-weight:600; }
     </style>
   </head>
   <body>
@@ -480,6 +491,23 @@
       </div>
       <div class="wrap header-sub"><strong>601 State Street, Emmaus, PA 18049</strong> · Mon–Fri 9 AM–7 PM · Sat 9 AM–6 PM · Sun Closed</div>
     </header>
+
+
+    <!-- Commercial banner -->
+    <section class="commercial" aria-label="Miracle Motors commercial">
+      <div class="wrap">
+        <div class="kicker">Buy Here · Pay Here</div>
+        <h2>Lehigh Valley, <em>your next car is waiting.</em></h2>
+        <p>I'm Clay Mitchell at Miracle Motors in Allentown. We offer Buy Here, Pay Here financing and options for a wide range of credit situations. Come see me — let's get YOU on the road!</p>
+        <div class="commercial-frame">
+          <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1186380037644120%2F&amp;show_text=false&amp;autoplay=true&amp;mute=true" title="Clay Mitchell — Miracle Motors commercial" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="commercial-ctas">
+          <a class="btn btn-red" href="tel:+16109651500">Call (610) 965-1500 ext. 1005</a>
+          <span class="commercial-addr">601 State Street, Emmaus, PA 18049</span>
+        </div>
+      </div>
+    </section>
 
     <!-- 2. Hero + 3. Luna Live card -->
     <div class="hero">
